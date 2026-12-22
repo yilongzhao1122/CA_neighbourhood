@@ -14,3 +14,9 @@ archives/
 output/
 build/
 data/
+
+# Analysis source types and the archived script copies used for tracing.
+!methods/**/*.cpp
+!methods/**/*.inc
+!methods/**/*.sh
+!methods/**/*.sql

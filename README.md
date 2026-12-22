@@ -1,10 +1,26 @@
-# BiomeMAG carbonic anhydrase figures
+# BiomeMAG carbonic anhydrase neighbourhoods
 
-Plotting code for *Recurrent flanking gene arrangements of microbial carbonic anhydrases*. The figure numbers follow the manuscript. Start with [render.py](render.py) for the ordered list of final panels and [scripts/inputs.py](scripts/inputs.py) for the local file manifest.
+Analysis and plotting code for *Recurrent flanking gene arrangements of microbial carbonic anhydrases*.
 
 **Code only.** Input tables, sequences, tree files, molecular coordinates, intermediate graphics and finished figures are excluded. Rendering requires local copies of the inputs. The listing and tests below work without study data.
 
+## Analysis code
+
+The [Methods guide](methods/README.md) follows the manuscript from genome selection to independent checks. It distinguishes the production analysis, earlier screening rounds and manuscript-level checks. The repository contains a source archive with private inputs removed. Some steps require upstream releases or separate software installations.
+
+| Methods | Source |
+| --- | --- |
+| Genome catalogue compilation and curation | [Quality, habitat and representative selection](methods/01_catalogue) |
+| Class-specific CA screening and benchmarking | [Profiles, reference competition and holdout tests](methods/02_screening) |
+| Clustering, habitat diversity and phylogenetics | [Protein clusters, richness, host and CA trees](methods/03_phylogeny) |
+| Testing for enriched arrangements in MAG gene neighbourhoods | [Matched sampling, enumeration and conditional tests](methods/04_neighbourhoods) |
+| Annotation, replication and sensitivity analyses | [Functional assignments, validation and robustness](methods/05_sensitivity) |
+| Validation and reverse searches in complete genomes | [Isolate selection, forward and reverse searches](methods/06_isolates) |
+| Statistical analysis, software and reproducibility | [Probability calculations and consistency checks](methods/07_statistics) |
+
 ## Figure index
+
+The figure numbers follow the manuscript. Start with [render.py](render.py) for the ordered list of final panels and [scripts/inputs.py](scripts/inputs.py) for the local file manifest.
 
 | Figure | What is plotted | Code |
 | --- | --- | --- |
