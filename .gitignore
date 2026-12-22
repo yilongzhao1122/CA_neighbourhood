@@ -1,0 +1,16 @@
+# Only source and documentation belong in this repository.
+*
+!*/
+!*.py
+!*.md
+!requirements.txt
+!.gitignore
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+inputs/
+archives/
+output/
+build/
+data/
