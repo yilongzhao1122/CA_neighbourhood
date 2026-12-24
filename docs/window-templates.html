@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Position templates in gene neighbourhoods</title>
+<style>
+*{box-sizing:border-box}body{--ink:#163344;--g:#00796c;--o:#bb4d25;--line:#d6e0df;--b:#3863a0;--soft:#536b77;margin:0;color:var(--ink);background:#f4f7f6;font:15px/1.65 system-ui,"Microsoft Yahei",sans-serif;font-variant-numeric:tabular-nums}
+main,header>div{width:min(1170px,95%);margin:auto}header{background:#102f41;color:white}header>div,.row,.ctrl,.legend,.tabs{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header>div,.row{justify-content:space-between}header>div{padding:13px 0}.word{font-size:17px;font-weight:650}.word svg{vertical-align:middle;margin-right:10px}
+button,select{font:inherit;color:inherit;background:white;border:1px solid #c9d6d6;border-radius:7px;padding:6px 13px;cursor:pointer;line-height:1.45}button:hover,select:hover{border-color:var(--g);background:#e9f5f2}button:focus-visible,input:focus-visible{outline:3px solid #e5aa51;outline-offset:2px}button:disabled{opacity:.45;cursor:default}
+
+h1{margin:20px 0 2px;font-size:clamp(25px,3vw,33px);letter-spacing:-.03em}h2{font-size:19px;line-height:1.4;margin:0 0 4px}p{margin:4px 0 12px;color:var(--soft)}
+.box{background:white;border:1px solid var(--line);border-radius:13px;padding:20px 24px;margin-top:15px;box-shadow:0 2px 3px #11293404}
+.small,small,footer{font-size:13px;color:var(--soft)}.tabs{gap:6px}.tabs button,.compact{font-size:14px;padding:6px 10px}
+.tabs button.on,.primary,.primary:hover{background:var(--g);color:white;border-color:var(--g)}
+.mono,.tag{font-family:ui-monospace,Consolas,monospace;font-weight:600}.tag{color:var(--g);letter-spacing:.04em}.teal{color:var(--g)}.orange{color:var(--o)}.blue{color:var(--b)}
+.legend{gap:14px;font-size:13px;color:var(--soft)}i{display:inline-block;width:10px;height:10px;background:var(--c);border-radius:2px;margin-right:6px}
+#locus{display:grid;grid-template-columns:repeat(21,minmax(0,1fr));gap:3px;text-align:center;margin:18px 0 12px;position:relative}
+#locus:before{content:'';position:absolute;left:0;right:0;top:45px;height:2px;background:var(--line)}
+.gene{position:relative;font:600 clamp(10px,1.2vw,15px)/24px ui-monospace,Consolas,monospace;color:#647a87}
+.shape{height:38px;display:grid;place-items:center;border-radius:4px;background:#e5ecef;color:#647d88;margin:3px 0;font-size:14px}
+.gene.sel{color:var(--g)}.sel .shape{background:var(--g);color:white}.gene.zero{color:var(--o)}.zero .shape{color:white;background:#c6572c}
+#explain{padding:11px 15px;background:#edf6f4;border-left:3px solid var(--g);margin-top:13px;border-radius:0 6px 6px 0}#example{min-height:1.7em}
+.ctrl{margin-top:17px}.ctrl input[type=range]{min-width:100px;flex:1}input{accent-color:var(--g)}input[type=number]{color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:5px;font:inherit;width:71px}select{font-size:14px}
+.grid{display:grid;grid-template-columns:1.1fr 1fr;gap:16px}.grid .box{min-width:0}
+.matrix{display:grid;width:min(100%,460px);margin:13px auto 0;gap:2px;align-items:center;text-align:center;font:12px/1 ui-monospace,monospace;color:#45616d}.matrix button,.matrix em{border:0;border-radius:3px;display:block;width:100%;aspect-ratio:1;padding:0;position:relative}.matrix button{background:var(--c)}
+.matrix button:hover,.matrix button.chosen{background:var(--ink);box-shadow:inset 0 0 0 2px #12384a}
+.matrix button.chosen:after{content:"";width:39%;height:39%;background:white;position:absolute;top:30%;left:30%;border-radius:50%}
+.matrix em{background:repeating-linear-gradient(135deg,#fff 0 4px,#d8e1e6 4px 5px)}
+#im{max-width:292px}.matrix b.mark{color:#b64419;font-weight:bold;background:#fff0d8;border-radius:3px;padding:3px 0}
+#pm{position:relative}.equation{font-size:19px;font-family:Georgia,"Noto Serif CJK SC",serif;margin:13px 0 8px}.block{border-top:1px solid var(--line);margin-top:16px;padding-top:11px}
+#tip{display:none;position:fixed;z-index:10;background:#102f41;color:white;font-size:13px;pointer-events:none;padding:7px 12px;border-radius:6px}
+footer{padding:22px 0 30px}@media(max-width:850px){.grid{grid-template-columns:1fr;gap:0}.box{padding:15px}header>div{gap:7px}#locus{gap:2px}.shape{font-size:11px}.matrix{font-size:11px}}
+@media(max-width:610px){body{font-size:14px}.tabs button,.ctrl button,select{font-size:13px;padding:6px 8px}.ctrl{gap:5px}.ctrl input[type=range]{order:9;flex-basis:100%}.box{padding:12px}.legend{gap:6px}#locus{gap:1px}.shape{height:29px;font-size:9px}.gene{font-size:9px}#locus:before{top:41px}.matrix{font-size:9px;gap:1px}.num{font-size:16px}h2{font-size:17px}.gene.zero .shape{letter-spacing:-1px}.matrix b{letter-spacing:-1px}}
+
+.shape{font-size:16px}.ctrl input[type=range]{flex-basis:140px}.outline{color:#d7eeee;font-size:14px}
+.matrix button{touch-action:manipulation}.matrix b{line-height:1.2}.matrix b.mark{padding:0}
+.ctrl select{max-width:100%}#locus{margin-top:12px}
+#spec{font-size:20px}.row .tabs{max-width:100%}
+@media(max-width:610px){.gene{font-weight:500;font-size:clamp(8px,2.3vw,11px)}.shape{font-size:12px}.ctrl input[type=range]{flex-basis:100%}.matrix button{min-width:0}.ctrl{gap:6px}.matrix b{font-weight:500}}
+</style></head>
+<body>
+<header><div><span class="word"><svg width="44" height="25" viewBox="0 0 44 25" aria-hidden="true"><path fill="#64cbb4" d="M0 1h24l7 5-7 5H0z"/><path fill="#f3a37b" d="M44 14H20l-7 5 7 5h24z"/></svg>Gene neighbourhoods</span><span class="outline">Position templates &nbsp; / &nbsp; ±10 ORFs</span></div></header>
+<main>
+<h1>Which flanking positions must match?</h1>
+<p>Read the 21 open reading frames (ORFs) in the transcriptional direction of the centre. Negative offsets are upstream and positive offsets are downstream. Position 0 sets the coordinates and never enters the match.</p>
+<section class="box" aria-label="Template viewer">
+<div class="row"><h2 id="spec"></h2><div class="tabs" id="presets"></div></div>
+<div id="locus" role="img"></div>
+<div class="row"><div class="legend"><span><i style="--c:#c6572c"></i>Centre</span><span><i style="--c:#00796c"></i>Match family and orientation</span><span><i style="--c:#dce6eb"></i>Unrestricted</span></div><span class="small" id="detail"></span></div>
+<div id="explain"><div id="example"></div><div id="desc" class="small"></div></div>
+<div class="ctrl">
+<button id="back" aria-label="Previous template">◀</button>
+<button id="play" class="primary">▶ Play</button>
+<button id="next" aria-label="Next template">▶</button>
+<select id="speed" aria-label="Time per template"><option value="1500">1.5 s</option><option value="750" selected>0.75 s</option><option value="230">0.23 s</option></select>
+<input aria-label="Browse templates" id="scrub" type="range" min="1" max="305">
+<input aria-label="Template number" id="number" type="number" min="1" max="305"><span class="mono">/ 305</span>
+<button id="all" class="compact">Reset to 1</button></div>
+<div class="small" style="margin-top:10px">Choose a coloured cell below, use the slider or press ← and →. Numbers identify templates in this viewer only.</div>
+</section>
+<div class="grid">
+<section class="box"><div class="row"><h2>Pairs <span class="teal">190</span></h2><button id="pair" class="compact">Play pairs</button></div>
+<p class="small">Rows give the smaller offset and columns the larger. Each cell selects two positions. Their separation can vary across templates.</p>
+<div class="legend"><span><i style="--c:#75bcae"></i>Upstream · 45</span><span><i style="--c:#9ab9d9"></i>Across centre · 100</span><span><i style="--c:#eab172"></i>Downstream · 45</span></div>
+<div id="pm" class="matrix"></div>
+<div class="equation">C(20, 2) = 20 × 19 / 2 = 190</div>
+<div class="small">Each pair occurs once above the diagonal. Exchanging the order in which you select the two coordinates gives the same template.</div>
+</section>
+<section class="box"><div class="row"><h2>Contiguous intervals <span class="teal">115</span></h2><button id="interval" class="compact">Play intervals</button></div>
+<p class="small">Rows give the upstream extent ℓ and columns the downstream extent r. Select all flanks from −ℓ to +r, excluding the centre.</p>
+<div class="legend"><span><i style="--c:#b9dcd3"></i>Shorter</span><span><i style="--c:#0b8076"></i>Longer</span><span>Hatched cells excluded</span></div>
+<div id="im" class="matrix"></div>
+<div class="equation">11² − (1 + 2 + 3) = 115</div>
+<div class="small">Each extent ranges from 0 to 10. Exclude the six combinations with fewer than three flanks. An interval can extend entirely upstream or downstream.</div>
+<div class="block"><b>From templates to arrangements</b><p class="small">A template specifies where to look. An arrangement also specifies the protein family and relative strand orientation at each selected position. Use the same template and matching rule for every anchor and control.</p></div>
+</section>
+</div>
+<footer>Positions count ORFs, irrespective of physical gene length. Dots mark the positions to check. The arrow sets the direction of the reference axis.</footer>
+</main><div id="tip"></div>
+<script>
+
+const $=id=>document.getElementById(id),range=n=>Array.from({length:n},(_,i)=>i),pos=range(21).map(i=>i-10).filter(Boolean),s=x=>x>0?'+'+x:String(x).replace('-','−'),patterns=[],cells=[],labels=[],tip=$('tip');
+
+const examples = [
+  ['Pair', [-4,2]],
+  ['Interval', [-2,-1,1,2]],
+  ['One side', [1,2,3,4]],
+  ['All flanks', pos]
+];
+let at=1,timer=null,limit=305,playFrom=1;
+function showTip(e,t){tip.textContent=t;tip.style.display='block';tip.style.left=Math.max(6,Math.min(innerWidth-tip.offsetWidth-8,e.clientX+8))+'px';tip.style.top=(e.clientY>55?e.clientY-42:e.clientY+20)+'px'}
+function matrix(pair){
+// Pairs use the strict upper triangle. Interval extents include zero.
+let a=pair?pos:range(11),root=$(pair?'pm':'im'),lab=x=>pair?s(x):x;
+root.style.gridTemplateColumns='repeat('+(a.length+1)+',1fr)';
+function label(x){let b=document.createElement('b');b.textContent=x;root.append(b);return b}
+label(pair?'': 'ℓ/r');let cols=a.map(x=>label(lab(x)));
+for(let l of a){let row=label(lab(l));a.forEach((r,j)=>{
+if(pair?l>=r:l+r<3){root.append(document.createElement(pair?'span':'em'));return}
+// Exclude the centre from both lists of positions to match.
+const p=pair?[l,r]:pos.filter(k=>k>=-l&&k<=r),n=patterns.push(p),cell=document.createElement('button');
+let desc='#'+n+'  '+(pair?s(l)+' and '+s(r):s(-l)+' to '+s(r)+', '+p.length+' flanks');
+cell.setAttribute('aria-label',desc);cell.setAttribute('aria-pressed','false');cell.style.setProperty('--c',pair?r<0?'#75bcae':l>0?'#eab172':'#9ab9d9':'hsl(170 40% '+(89-2.9*p.length)+'%)');
+
+cell.onpointermove=e=>showTip(e,desc);cell.onpointerleave=()=>tip.style.display='none';
+cell.onclick=()=>{tip.style.display='none';go(n);if($('locus').getBoundingClientRect().top<0)$('spec').scrollIntoView({block:'center'})};
+root.append(cell);cells.push(cell);labels.push([row,cols[j]])})}}
+matrix(true);matrix(false);
+const exampleIds=examples.map(([name,p])=>{let n=1+patterns.findIndex(q=>q.join()==p.join()),btn=document.createElement('button');btn.textContent=name;btn.onclick=()=>go(n);$('presets').append(btn);return n});
+
+function draw(n) {
+  cells[at-1].classList.remove('chosen');
+  cells[at-1].setAttribute('aria-pressed','false');
+  labels[at-1].forEach(b=>b.classList.remove('mark'));
+  at=n;
+  cells[n-1].classList.add('chosen');
+  cells[n-1].setAttribute('aria-pressed','true');
+  labels[n-1].forEach(b=>b.classList.add('mark'));
+  const p=patterns[n-1], pair=n<=190, l=p.filter(k=>k<0).length, r=p.length-l;
+  [...$('presets').children].forEach((b,i)=>b.classList.toggle('on',i===exampleIds.indexOf(n)));
+  $('scrub').value=$('number').value=n;
+  $('spec').textContent=pair?'Pair  ·  '+p.map(s).join(' and '):'Interval  ·  '+s(-l)+' to '+s(r);
+  $('detail').textContent=p.length+' selected   ·   '+l+' upstream, '+r+' downstream';
+  $('locus').innerHTML=range(21).map(i=>{
+    const k=i-10,hit=p.includes(k);
+    return '<div class="gene '+(!k?'zero':hit?'sel':'')+'">'+s(k)+'<div class="shape">'+(!k?'→':hit?'•':'')+'</div></div>';
+  }).join('');
+  $('locus').setAttribute('aria-label','Centre at zero. Selected offsets '+p.map(s).join(', '));
+  $('example').textContent=pair?'Check only '+s(p[0])+' and '+s(p[1])+'. The other 18 flanks can vary.':
+    'Check all '+p.length+' flanks in this interval. The centre contributes no family label.';
+  $('desc').textContent=pair?'Both offsets must match exactly. Moving a required gene by one position changes the arrangement.':
+    'ℓ = '+l+' and r = '+r+'. A change in family or relative orientation at any required position breaks the match.';
+  $('back').disabled=n===1;
+  $('next').disabled=n===305;
+}
+function stopPlayer(){clearInterval(timer);timer=null;$('play').textContent='▶ Play'}
+function go(n){stopPlayer();playFrom=1;limit=305;draw(Math.max(1,Math.min(305,Math.round(n)||1)))}
+function run(){stopPlayer();if(at>=limit)draw(playFrom);$('play').textContent='Ⅱ Pause';timer=setInterval(()=>{draw(at+1);if(at>=limit)stopPlayer()},+$('speed').value)}
+$('speed').onchange=()=>{if(timer)run()};$('play').onclick=()=>timer?stopPlayer():run();
+$('all').onclick=()=>go(1);$('back').onclick=()=>go(at-1);$('next').onclick=()=>go(at+1);
+$('scrub').oninput=e=>go(+e.target.value);$('number').onchange=e=>go(+e.target.value);
+for(let [id,a,b] of [['pair',1, 190],['interval',191, 305]])$(id).onclick=()=>{go(a);playFrom=a;limit=b;run();$('spec').scrollIntoView({block:'center'})};
+document.addEventListener('keydown',e=>{if(['INPUT','SELECT'].includes(e.target.tagName)||e.altKey||e.ctrlKey)return;if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();go(at+(e.key==='ArrowLeft'?-1:1))}});
+draw(exampleIds[0]);
+
+</script>
+</body></html>
